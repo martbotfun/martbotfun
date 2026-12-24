@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 222 47% 5%;
+  --foreground: 210 40% 96%;
+  --card: 221 39% 10%;
+  --card-foreground: 210 40% 96%;
+  --popover: 221 39% 10%;
+  --popover-foreground: 210 40% 96%;
+  --primary: 159 89% 52%;
+  --primary-foreground: 222 47% 5%;
+  --secondary: 218 34% 15%;
+  --secondary-foreground: 210 40% 96%;
+  --muted: 218 34% 15%;
+  --muted-foreground: 215 20% 57%;
+  --accent: 218 34% 15%;
+  --accent-foreground: 210 40% 96%;
+  --destructive: 0 84% 68%;
+  --destructive-foreground: 222 47% 5%;
+  --border: 218 25% 18%;
+  --input: 218 25% 18%;
+  --ring: 159 89% 52%;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground antialiased; }
+  ::selection { background: rgba(20, 241, 149, 0.25); color: #fff; }
+}
+
+@layer components {
+  .font-display { font-family: Arial, Helvetica, sans-serif; }
+  .text-solana { color: #14f195; }
+  .bg-solana { background-color: #14f195; }
+  .panel { @apply rounded-[20px] border border-white/[0.07] bg-[#101827] shadow-[0_18px_60px_rgba(0,0,0,0.16)]; }
+  .section-shell { @apply border-t border-white/[0.06] py-8 sm:py-10; }
+  .eyebrow { @apply mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-solana; }
+  .section-title { @apply font-display text-2xl font-black tracking-tight text-white sm:text-3xl; }
+  .section-copy { @apply mt-2 text-sm text-slate-500; }
+  .text-gradient { background: linear-gradient(100deg, #14f195 0%, #58f5c0 45%, #a7f3d0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .nav-link { @apply flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-slate-500 transition-colors hover:bg-white/[0.04] hover:text-white; }
+  .nav-link-active { @apply bg-white/[0.05] text-slate-200; }
+  .mobile-nav { @apply block border-b border-white/[0.05] py-3 text-sm font-semibold text-slate-400 last:border-0; }
+  .button-primary { @apply inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-solana px-4 text-xs font-black text-[#06100e] shadow-[0_0_24px_rgba(20,241,149,0.12)] transition-all hover:-translate-y-0.5 hover:bg-[#51f7b5] disabled:cursor-not-allowed disabled:opacity-50; }
+  .button-secondary { @apply inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.025] px-4 text-xs font-bold text-slate-300 transition-all hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.06] hover:text-white; }
+  .button-wallet { @apply inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-xs font-bold text-slate-200 transition-colors hover:border-solana/30 hover:bg-solana/10 hover:text-solana; }
+  .field { @apply h-11 w-full rounded-xl border border-white/10 bg-[#0b111f] px-3 text-sm text-white outline-none transition-colors placeholder:text-slate-600 focus:border-solana/50 focus:ring-2 focus:ring-solana/10; }
+  .field-suffix { @apply pointer-events-none absolute right-3 top-3 text-xs font-bold text-slate-600; }
+  .label { @apply mb-2 block text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500; }
+  .filter-tab { @apply flex-1 whitespace-nowrap rounded-lg px-3 py-2 text-[10px] font-bold text-slate-600 transition-colors hover:text-slate-300; }
+  .filter-tab-active { @apply bg-white/[0.08] text-white shadow-sm; }
+  .trade-tab { @apply rounded-lg px-4 py-2 text-xs font-bold text-slate-500 transition-colors; }
+  .trade-tab-buy { @apply bg-solana/10 text-solana; }
+  .trade-tab-sell { @apply bg-rose-400/10 text-rose-300; }
+  .amount-field { @apply h-14 w-full rounded-xl border border-white/10 bg-[#101827] px-4 text-xl font-black text-white outline-none transition-colors focus:border-solana/50 focus:ring-2 focus:ring-solana/10; }
+  .amount-chip { @apply flex-1 rounded-lg border border-white/[0.08] bg-white/[0.025] py-2 text-[10px] font-bold text-slate-500 transition-colors hover:border-solana/30 hover:text-white; }
+  .metric-label { @apply text-[10px] font-bold uppercase tracking-[0.12em] text-slate-600; }
+  .metric-card { @apply rounded-2xl border border-white/[0.06] bg-[#0b111f] p-4; }
+  .activity-row { @apply flex items-center gap-3 rounded-2xl border border-white/[0.06] bg-[#101827] p-4 transition-colors hover:border-white/[0.13]; }
+}
+
+@media (max-width: 640px) {
+  .panel { border-radius: 18px; }
+}
