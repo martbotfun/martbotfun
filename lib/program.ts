@@ -8,5 +8,5 @@ export const RPC = "https://api.devnet.solana.com";
 export function getProgram(wallet: any) {
   const connection = new Connection(RPC, "confirmed");
   const provider = new AnchorProvider(connection, wallet, { commitment: "confirmed" });
-  return new Program(idl as Idl, PROGRAM_ID, provider);
+  return new (Program as any)(idl as Idl, PROGRAM_ID, provider);
 }

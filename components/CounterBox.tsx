@@ -20,7 +20,7 @@ export default function CounterBox() {
     try {
       setStatus("Kirim Initialize...");
       const program = getProgram(wallet);
-      await program.methods.initialize().accounts({
+      await (program.methods.initialize() as any).accounts({
         counter: counterPda,
         authority: wallet.publicKey!,
         systemProgram: SystemProgram.programId,
@@ -34,7 +34,7 @@ export default function CounterBox() {
     try {
       setStatus("Kirim Increment...");
       const program = getProgram(wallet);
-      await program.methods.increment().accounts({
+      await (program.methods.increment() as any).accounts({
         counter: counterPda,
         authority: wallet.publicKey!,
       }).rpc();
@@ -47,7 +47,7 @@ export default function CounterBox() {
     if (!counterPda) return;
     try {
       const program = getProgram(wallet);
-      const acc: any = await program.account.counter.fetch(counterPda);
+      const acc: any = await (program.account as any).counter.fetch(counterPda);
       setCount(acc.count.toNumber());
     } catch { setCount(null); }
   };
