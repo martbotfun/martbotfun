@@ -11,7 +11,7 @@ export default function CounterBox() {
 
   const counterPda = wallet.publicKey
     ? PublicKey.findProgramAddressSync(
-        [Buffer.from("counter"), wallet.publicKey.toBuffer()],
+        [Buffer.from("counter"), wallet.publicKey!.toBuffer()],
         new PublicKey("7HiruH1DsGxCKYMvEj8QF6hgAVDGQa5texQu39SqDtxZ")
       )[0]
     : null;
@@ -22,7 +22,7 @@ export default function CounterBox() {
       const program = getProgram(wallet);
       await program.methods.initialize().accounts({
         counter: counterPda,
-        authority: wallet.publicKey,
+        authority: wallet.publicKey!,
         systemProgram: SystemProgram.programId,
       }).rpc();
       setStatus("Initialize SUKSES!");
@@ -36,7 +36,7 @@ export default function CounterBox() {
       const program = getProgram(wallet);
       await program.methods.increment().accounts({
         counter: counterPda,
-        authority: wallet.publicKey,
+        authority: wallet.publicKey!,
       }).rpc();
       setStatus("Increment SUKSES! +1");
       fetchCount();
